@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Face API Project</title>
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <script defer src="script.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: #101014;
+      color: #f5f5f7;
+      font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    header {
+      width: 100vw;
+      background: #222;
+      padding: 1rem 0 1rem 2vw;
+      font-size: 2rem;
+      font-weight: bold;
+      border-bottom: 2px solid #333;
+      letter-spacing: 0.02em;
+    }
+    .container {
+      margin-top: 3rem;
+      background: #24243a;
+      border-radius: 16px;
+      box-shadow: 0 4px 32px #000a, 0 1.5px 4px #0006;
+      padding: 2.5rem 2.5rem 2rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #video, #overlay {
+      border-radius: 10px;
+      box-shadow: 0 2px 14px #0026;
+    }
+    #video {
+      display: block;
+      background: #111;
+    }
+    #overlay {
+      position: absolute;
+      left: 0; top: 0;
+      pointer-events: none;
+    }
+    .video-area {
+      position: relative;
+      width: 720px;
+      height: 560px;
+    }
+    .info {
+      font-size: 1.2rem;
+      margin-top: 1rem;
+      color: #bbb;
+      text-align: center;
+    }
+    @media (max-width: 800px) {
+      .container, .video-area {
+        width: 96vw;
+        min-width: 0;
+        max-width: 99vw;
+      }
+      #video, #overlay {
+        width: 98vw;
+        min-width: 0;
+        max-width: 97vw;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>Face Detection with face-api.js</header>
+  <div class="container">
+    <div class="video-area">
+      <video id="video" width="720" height="560" autoplay muted></video>
+      <canvas id="overlay" width="720" height="560"></canvas>
+    </div>
+    <div class="info">
+      Align your face and let the system analyze your expressions.<br>
+      Supports real-time detection and landmarking. Move in and out to see how detection reacts!
+    </div>
+  </div>
+</body>
+</html>
